@@ -1,0 +1,26 @@
+[package]
+name = "unslop"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.74"
+description = "Unslop — compilateur de prompts anti-slop ultra-rapide (TUI Rust + NVIDIA NIM)"
+license = "MIT"
+repository = "https://github.com/Artleboss2/unslop"
+keywords = ["tui", "prompt", "llm", "nvidia-nim", "rust"]
+categories = ["command-line-utilities", "development-tools"]
+
+[dependencies]
+ratatui = { version = "0.29", default-features = false, features = ["crossterm"] }
+crossterm = "0.28"
+ureq = { version = "2", features = ["json", "tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "5"
+arboard = "3"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
